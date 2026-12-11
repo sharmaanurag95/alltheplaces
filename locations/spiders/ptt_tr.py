@@ -17,7 +17,6 @@ class PttTRSpider(Spider):
     name = "ptt_tr"
     allowed_domains = ["enyakinptt.ptt.gov.tr"]
     API = "https://enyakinptt.ptt.gov.tr/api/"
-    requires_proxy = True
 
     async def start(self) -> AsyncIterator[JsonRequest]:
         yield JsonRequest(f"{self.API}il", callback=self.parse_provinces)
